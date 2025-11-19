@@ -1,0 +1,14 @@
+services:
+  db:
+    image: mongo:4.4
+
+  web:
+    build: .
+    ports:
+      - "8000:5000"
+    volumes:
+      - .:/app
+    environment:
+      - DB_PORT_27017_TCP_ADDR=db
+    depends_on:
+      - db

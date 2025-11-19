@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Saved Brevet Control Times</title>
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/css/bootstrap.min.css" />
+</head>
+<body>
+<div class="container">
+  <h1>Saved Brevet Control Times</h1>
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>Km</th>
+        <th>Open Time</th>
+        <th>Close Time</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in items %}
+      <tr>
+        <td>{{ item.km }}</td>
+        <td>{{ item.open }}</td>
+        <td>{{ item.close }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <a href="{{ url_for('index') }}" class="btn btn-default">Back</a>
+</div>
+</body>
+</html>
